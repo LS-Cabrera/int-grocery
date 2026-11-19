@@ -10,14 +10,18 @@ export class Product {
   #name!: string;
   #price!: number;
   #category!: Category;
+  #discount!: number;
+
   constructor(
     name: string,
     price: number,
     category: Category,
+    discount: number,
   ) {
     this.setName(name);
     this.setPrice(price);
     this.setCategory(category);
+    this.setDiscount(discount);
   }
 
   getName(): string {
@@ -32,8 +36,14 @@ export class Product {
     return this.#category;
   }
 
+  getDiscount(): number {
+    return this.#discount;
+  }
+
   toString(): string {
-    return `${this.#name}`;
+    const discountString =
+      this.#discount > 0 ? ` Descuento: ${this.#discount}%` : "";
+    return `${this.#name}${discountString}`;
   }
 
   setName(name: string): void {
@@ -55,5 +65,12 @@ export class Product {
       throw new Error("La categoría del producto no es válida");
     }
     this.#category = category;
+  }
+
+  setDiscount(_discount: number) {
+    if (!Number.isFinite(_discount) || _discount < 0 || _discount > 100) {
+      throw new Error("El descuento debe ser un número entre 0 y 100");
+    }
+    this.#discount = _discount;
   }
 }

@@ -18,11 +18,20 @@ describe("Grocery class", () => {
   });
 
   test("adds products", () => {
-    aGrocery.addProduct("Manzana", 140, Categories.Fruits);
-    aGrocery.addProduct("Zanahoria", 80, Categories.Vegetables);
+    aGrocery.addProduct("Manzana", 140, Categories.Fruits, 0);
+    aGrocery.addProduct("Zanahoria", 80, Categories.Vegetables, 0);
 
     expect(aGrocery.totalProducts()).toBe(2);
   });
 
-  // TODO: Add a test for totalDiscountedProducts()
+  test("returns discounted products", () => {
+    aGrocery.addProduct("Manzana", 140, Categories.Fruits, 10);
+    aGrocery.addProduct("Pera", 140, Categories.Fruits, 0);
+
+    expect(aGrocery.totalDiscountedProducts()).toBe(1);
+  });
+
+  test("returns list of products", () => {
+    expect(aGrocery.getProducts().length).toBe(0);
+  });
 });

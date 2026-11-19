@@ -5,7 +5,7 @@ describe("Product class", () => {
   let aProduct: Product;
 
   beforeEach(() => {
-    aProduct = new Product("Manzana", 140, Categories.Fruits);
+    aProduct = new Product("Manzana", 140, Categories.Fruits, 0);
   });
 
   test("stores product data", () => {
@@ -15,14 +15,33 @@ describe("Product class", () => {
   });
 
   test("rejects invalid name", () => {
-    expect(() => new Product("", 140, Categories.Fruits)).toThrow();
+    expect(() => new Product("", 140, Categories.Fruits, 0)).toThrow();
   });
 
   test("rejects invalid price", () => {
-    expect(() => new Product("Manzana", 0, Categories.Fruits)).toThrow();
+    expect(() => new Product("Manzana", 0, Categories.Fruits, 0)).toThrow();
   });
 
   test("rejects an invalid category", () => {
     expect(() => aProduct.setCategory("Otra" as Category)).toThrow();
+  });
+
+  test("returns a product discount", () => {
+    expect(aProduct.getDiscount()).toBe(0);
+  });
+
+  test("returns toString without discount", () => {
+    expect(aProduct.toString()).toBe("Manzana");
+  });
+
+  test("returns toString with discount", () => {
+    aProduct.setDiscount(10);
+    expect(aProduct.toString()).toBe("Manzana Descuento: 10%");
+  });
+
+  test("check if discount is inavlid", () => {
+    expect(() => aProduct.setDiscount(-10)).toThrow(
+      "El descuento debe ser un número entre 0 y 100",
+    );
   });
 });

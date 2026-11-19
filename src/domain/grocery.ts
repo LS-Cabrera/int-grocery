@@ -23,8 +23,9 @@ export class Grocery {
     name: string,
     price: number,
     category: Category,
+    discount: number,
   ): void {
-    this.#products.push(new Product(name, price, category));
+    this.#products.push(new Product(name, price, category, discount));
   }
 
   getProducts(): Product[] {
@@ -36,7 +37,14 @@ export class Grocery {
   }
 
   totalDiscountedProducts(): number {
-    // TODO: Implementar cuando Product tenga descuento
-    return 0;
+    let total = 0;
+
+    for (const product of this.#products) {
+      if (product.getDiscount() > 0) {
+        total = total + 1;
+      }
+    }
+
+    return total;
   }
 }
