@@ -88,6 +88,12 @@
             >Total de productos:
             <input id="inp-total-products" type="number" readonly />
           </label>
+          <div>
+            <label for="inp-total-products-discount"
+              >Total de productos con descuento:
+              <input id="inp-total-products-discount" type="number" readonly />
+            </label>
+          </div>
         </div>
         <div
           class="tab-pane m-3"
@@ -97,8 +103,7 @@
           tabindex="1"
         >
           <p id="empty-fruits-list" class="fs-4">No hay frutas ingresadas</p>
-          <div id="fruits-list" class="row row-cols-1 row-cols-md-2 g-3">
-          </div>
+          <div id="fruits-list" class="row row-cols-1 row-cols-md-2 g-3"></div>
         </div>
         <div
           class="tab-pane m-3"
@@ -110,8 +115,10 @@
           <p id="empty-vegetables-list" class="fs-4">
             No hay verduras ingresadas
           </p>
-          <div id="vegetables-list" class="row row-cols-1 row-cols-md-2 g-3">
-          </div>
+          <div
+            id="vegetables-list"
+            class="row row-cols-1 row-cols-md-2 g-3"
+          ></div>
         </div>
         <div
           class="tab-pane m-3"
@@ -138,6 +145,19 @@
               <option value="Frutas">Frutas</option>
               <option value="Verduras">Verduras</option>
             </select>
+            <div class="mb-3">
+              <label for="product-discount" class="form-label"
+                >Descuento(%)</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="inp-discount"
+                min="0"
+                max="100"
+                required
+              />
+            </div>
             <div class="d-none" id="add-error-container">
               <p class="text-danger pt-2" id="add-error-msg"></p>
             </div>

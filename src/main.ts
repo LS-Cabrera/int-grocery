@@ -13,14 +13,19 @@ const byId = <T extends HTMLElement>(id: string): T => {
 const nameInput = byId<HTMLInputElement>("inp-name");
 const priceInput = byId<HTMLInputElement>("inp-price");
 const categoryInput = byId<HTMLSelectElement>("sel-category");
+const discountInput = byId<HTMLInputElement>("inp-discount");
 const errorContainer = byId<HTMLDivElement>("add-error-container");
 const errorMessage = byId<HTMLParagraphElement>("add-error-msg");
 
 byId<HTMLHeadingElement>("grocery-name").textContent = grocery.getName();
 
 function updateTotals(): void {
-  byId<HTMLInputElement>("inp-total-products").value =
-    grocery.totalProducts().toString();
+  byId<HTMLInputElement>("inp-total-products").value = grocery
+    .totalProducts()
+    .toString();
+  byId<HTMLInputElement>("inp-total-products-discount").value = grocery
+    .totalDiscountedProducts()
+    .toString();
 }
 
 function updateCatalog(): void {
@@ -31,28 +36,30 @@ function updateCatalog(): void {
 
   grocery.getProducts().forEach((product) => {
     const productText = document.createElement("p");
-    productText.textContent = `${product.getName()  } - $${  product.getPrice()  }`;
-    const target = product.getCategory() === Categories.Fruits
-      ? fruitsList
-      : vegetablesList;
+    productText.textContent = `${product.getName()} - $${product.getPrice()}`;
+    const target =
+      product.getCategory() === Categories.Fruits ? fruitsList : vegetablesList;
     target.appendChild(productText);
   });
 
   byId("empty-fruits-list").classList.toggle(
     "d-none",
-    grocery.getProducts().some((product) => product.getCategory() === Categories.Fruits),
+    grocery
+      .getProducts()
+      .some((product) => product.getCategory() === Categories.Fruits),
   );
   byId("empty-vegetables-list").classList.toggle(
     "d-none",
-    grocery.getProducts().some(
-      (product) => product.getCategory() === Categories.Vegetables,
-    ),
+    grocery
+      .getProducts()
+      .some((product) => product.getCategory() === Categories.Vegetables),
   );
 }
 
 function clearInputs(): void {
   nameInput.value = "";
   priceInput.value = "";
+  discountInput.value = "";
 }
 
 byId<HTMLButtonElement>("btn-add").addEventListener("click", () => {
@@ -61,6 +68,7 @@ byId<HTMLButtonElement>("btn-add").addEventListener("click", () => {
       nameInput.value,
       Number(priceInput.value),
       categoryInput.value as Category,
+      discountInput.valueAsNumber,
     );
     errorContainer.classList.add("d-none");
     clearInputs();
